@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>数据代理</title>
+    <script type="text/javascript" src="../js/vue.js"></script>
+</head>
+<body>
+    <div id="root">
+        <h2>学校名称{{name}}</h2>
+        <h2>学校地址{{address}}</h2>
+    </div>
+
+    <script>
+        Vue.config.productionTip = false;
+
+        //①
+        let number = 18;
+        let person = {
+            name: '张三',
+            sex: "男"
+        }
+
+        Object.defineProperty(person, 'age', {
+            //当有人读取person的age属性时，get函数(getter)就会被调用，且返回值就是age的值
+            get() {
+                return number;
+            },
+            //当有人修改person的age属性时，set函数(setter)就会被调用，且会收到修改的具体值
+            set(value) {
+                number = value;
+            }
+        });
+
+        console.log(person);
+
+        //②
+        let obj = {x:100};
+        let obj2 = {y:200};
+
+        Object.defineProperty(obj2, 'x', {
+            get() {
+                return obj.x;
+            },
+            set(value) {
+                obj.x = value;
+            }
+        });
+
+        //③
+        var vm = new Vue({
+            el: '#root',
+            data: {
+                name: '尚硅谷',
+                address:"北京"
+            }
+        });
+
+        console.log(vm);
+    </script>
+</body>
+</html>

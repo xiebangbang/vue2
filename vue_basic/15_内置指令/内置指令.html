@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>内置指令</title>
+    <style>
+        [v-cloak]{
+            display: none;
+        }
+    </style>
+    <script type="text/javascript" src="../js/vue.js"></script>
+</head>
+<body>
+    <div id="root">
+        <h3>v-text指令：</h3>
+        <div>你好，{{name}}</div>
+        <div v-text="name"></div>
+        <div v-text="str"></div>
+        <h3>v-html指令：</h3>
+        <div v-html="str"></div>
+        <div v-html="str2"></div>
+        <h3>v-cloak指令：</h3>
+        <div v-cloak>{{name}}</div>
+        <h3>v-once指令：</h3>
+        <div v-once>初始化的n值是：{{n}}</div>
+        <div>当前n的值是：{{n}}</div>
+        <button @click="n++">点我n+1</button>
+        <h3>v-pre指令：</h3>
+        <h3 v-pre>Vue其实很简单</h3>
+    </div>
+
+    <script>
+        Vue.config.productionTip = false;
+        new Vue({
+            el: '#root',
+            data: {
+                name: '尚硅谷',
+                str: '<h3>你好哇！</h3>',
+                str2: '<a href="https://www.bilibili.com">哔哩哔哩</a>',
+                n: 1
+            }
+        })
+    </script>
+</body>
+</html>

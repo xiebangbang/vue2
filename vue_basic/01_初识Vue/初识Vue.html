@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>初识Vue</title>
+    <script type="text/javascript" src="../js/vue.js"></script>
+</head>
+<body>
+    <div id="root">
+        <h1>hello,{{name.toUpperCase()}},{{address}}</h1>
+    </div>
+
+    <script type="text/javascript">
+        Vue.config.productionTip = false; //阻止 vue 在启动时生成生产提示
+
+        //创建Vue实例对象
+        new Vue({
+            el : "#root",  //el用于指定当前Vue实例对象要管理哪个页面元素
+            data:{  //data用于指定当前Vue实例对象要使用的数据
+                name:"尚硅谷234",
+                address:"北京"
+            }
+        });
+    </script>
+
+</body>
+</html>

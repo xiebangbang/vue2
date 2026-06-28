@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>基本使用</title>
+    <script type="text/javascript" src="../js/vue.js"></script>
+</head>
+<body>
+    <div id="root">
+        <h1>第一个root容器</h1>
+        <hello></hello>
+        <hr>
+        <h1>{{ msg }}</h1>
+        <hr>
+        <!--编写组件标签-->
+        <school></school>
+        <hr>
+        <student></student>
+    </div>
+    <div id="root2">
+        <h1>第二个root2容器</h1>
+        <app></app>
+    </div>
+
+    <script>
+        Vue.config.productionTip = false;
+
+        Vue.prototype.x = 999;
+
+        //创建school组件
+        const school = Vue.extend({
+            template: `
+                <div>
+                    <h2>学校名称：{{ schoolName }}</h2>
+                    <h2>学校地址：{{ address }}</h2>
+                    <button @click="showName">点我提示学校名</button>
+                    <button @click="showX">点我输出x</button>
+                </div>
+            `,
+            data() {
+                return {
+                    schoolName: '尚硅谷',
+                    address: '北京'
+                }
+            },
+            methods: {
+                showName() {
+                    console.log('schoolName',this);
+                },
+                showX() {
+                    console.log('x',this.x);
+                }
+            }
+        });
+
+        //创建student组件
+        const stu = Vue.extend({
+            template: `
+                <div>
+                    <h2>学生姓名：{{ studentName }}</h2>
+                    <h2>学生年龄：{{ age }}</h2>
+                </div>
+            `,
+            data() {
+                return {
+                    studentName: '张三',
+                    age: 18
+                }
+            }
+        })
+
+        //创建hello组件
+        const hello = Vue.extend({
+            template: `
+                <div>
+                    <h2>{{ name }}</h2>
+                    <student></student>
+                </div>
+            `,
+            data() {
+                return {
+                    name: 'Hello Vue!'
+                }
+            },
+            components: {
+                student: stu
+            }
+        });
+
+        //定义一个app组件
+        const app = Vue.extend({
+            template: `
+                <div>
+                    <!--使用组件-->
+                    <hello></hello>
+                </div>
+            `
+        });
+
+        //全局注册hello组件
+        Vue.component('hello', hello);
+
+        new Vue({
+            el: '#root',
+            data: {
+                msg: '你好啊！'
+            },
+            components: {
+                school,
+                student:stu
+            }
+        });
+
+        new Vue({
+            el: '#root2',
+            components: {
+                app
+            }
+        });
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue数据监测</title>
+    <style>
+        button{
+            margin-top: 10px;
+        }
+    </style>
+    <script type="text/javascript" src="../js/vue.js"></script>
+</head>
+<body>
+    <div id="root">
+        <h1>学生信息</h1>
+        <button @click="student.age++">年龄+1岁</button>
+        <button @click="addSex">添加一个性别属性，默认值是男</button>
+        <button @click="student.sex = '未知'">修改性别</button>
+        <button @click="addFriend">在列表首位添加一个朋友</button>
+        <button @click="updateFirstFriendName">修改第一个朋友的名字为张三</button>
+        <button @click="addHobby">添加一个爱好</button>
+        <button @click="updateHobby">修改第一个爱好为：看电影</button>
+        <button @click="removeSmoke">删除爱好中的抽烟</button>
+        <h3>学生姓名：{{student.name}}</h3>
+        <h3>学生年龄：{{student.age}}</h3>
+        <h3 v-if="student.sex">学生性别：{{student.sex}}</h3>
+        <h3>爱好：</h3>
+        <ul>
+            <li v-for="(item, index) in student.hobby" :key="index">
+                {{item}}
+            </li>
+        </ul>
+        <h2>朋友们：</h2>
+        <ul>
+            <li v-for="(item, index) in student.friends" :key="index">
+                {{item.name}} - {{item.age}}
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        Vue.config.productionTip = false;
+        const vm = new Vue({
+            el: '#root',
+            data: {
+                student:{
+                    name: 'Tom',
+                    age: 18,
+                    hobby: ['抽烟','喝酒','烫头'],
+                    friends: [
+                        {name: '小王', age: 18},
+                        {name: '小李', age: 19},
+                        {name: '小张', age: 20}
+                    ]
+                }
+            },
+            methods:{
+                addSex(){
+                    // Vue.set(this.student, 'sex', '男');
+                    this.$set(this.student, 'sex', '男');
+                },
+                addFriend(){
+                    this.student.friends.unshift({name: 'jack', age: 28});
+                },
+                updateFirstFriendName(){
+                    this.student.friends[0].name = '张三';
+                },
+                addHobby(){
+                    this.student.hobby.push('学习');
+                },
+                updateHobby(){
+                    // this.student.hobby.splice(0,1,'看电影');
+                    // Vue.set(this.student.hobby, 0, '看电影');
+                    this.$set(this.student.hobby, 0, '看电影');
+                },
+                removeSmoke(){
+                     this.student.hobby = this.student.hobby.filter(item => item !== '抽烟');
+                }
+            }
+        })
+    </script>
+</body>
+</html>

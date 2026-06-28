@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Vue示例</title>
+    <script type="text/javascript" src="../js/vue.js"></script>
+</head>
+<body>
+    <div id="root">
+        <!-- <h2 :style="{opacity}">{{name}}</h2> -->
+        <h2 v-text="n"></h2>
+        <h2>当前的n值是{{n}}</h2>
+        <button @click="add">点我n+1</button>
+        <button @click="bye">点我销毁vm</button>
+    </div>
+
+    <script>
+        Vue.config.productionTip = false;
+        new Vue({
+            el: '#root',
+            data: {
+                name: 'Hello Vue!',
+                opacity: 1,
+                n: 1
+            },
+            methods: {
+                add() {
+                    console.log("add");
+                    this.n++;
+                },
+                bye() {
+                    console.log("bye");
+                    this.$destroy();
+                }
+            },
+            watch: {
+                n(newValue, oldValue) {
+                    console.log("n变了：" + oldValue + " -> " + newValue);
+                }
+            },
+            beforeCreate() {
+                console.log('beforeCreate');
+            },
+            created() {
+                console.log('created');
+            },
+            beforeMount() {
+                console.log('beforeMount');
+            },
+            mounted() {
+                console.log('mounted');
+                /* this.timer = setInterval(() => {
+                    this.opacity -= 0.01;
+                    if (this.opacity <= 0) {
+                        this.opacity = 1;
+                    }
+                }, 16); */
+            },
+            beforeUpdate() {
+                console.log('beforeUpdate');
+            },
+            updated() {
+                console.log('updated');
+            },
+            beforeDestroy() {
+                /* clearInterval(this.timer) */
+                console.log('beforeDestroy');
+            },
+            destroyed() {
+                console.log('destroyed');
+            }
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>条件渲染</title>
+    <script type="text/javascript" src="../js/vue.js"></script>
+</head>
+<body>
+    <div id="root">
+        <h2>当前的n值是：{{n}}</h2>
+        <button @click="n++">点我n+1</button>
+
+        <!-- 使用v-show做条件渲染 -->
+        <h2 v-show="n===1">n===1</h2>
+
+        <!-- 使用v-if做条件渲染 -->
+        <h2 v-if="n===2">n===2</h2>
+
+        <!-- v-else和v-else-if -->
+        <div v-if="n===3">
+            <h2>n===3</h2>
+        </div>
+        <div v-else-if="n===4">
+            <h2>n===4</h2>
+        </div>
+        <div v-else>
+            <h2>n!==1 && n!==2 && n!==3 && n!==4</h2>
+        </div>
+
+        <!-- v-if与template的配合使用 -->
+        <template v-if="n === 1">
+            <h2>你好</h2>
+            <h2>尚硅谷</h2>
+            <h2>北京</h2>
+        </template>
+
+    </div>
+
+    <script>
+        Vue.config.productionTip = false;
+        new Vue({
+            el: '#root',
+            data: {
+                n: 0
+            }
+        });
+    </script>
+</body>
+</html>
